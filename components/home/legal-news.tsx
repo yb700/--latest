@@ -32,7 +32,7 @@ export async function LegalNews({ preview = false }: LegalNewsProps) {
     return (
         <section className="bg-[#FAF9F7] pt-16" aria-labelledby="legal-news-heading">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="mb-8 max-w-[720px]">
+                <div className="mb-8 max-w-[720px] xl:mx-auto xl:max-w-3xl xl:text-center">
                     <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A8780]">
                         Legal News
                     </p>
@@ -44,17 +44,19 @@ export async function LegalNews({ preview = false }: LegalNewsProps) {
                     )}
                 </div>
 
-                <ul className="mb-8 max-w-[720px] list-none space-y-4">
+                <ul className="mb-8 grid max-w-[720px] list-none grid-cols-1 gap-4 xl:max-w-none xl:grid-cols-3 xl:gap-6">
                     {items.map((item) => (
-                        <li key={item.id}>
+                        <li key={item.id} className="min-w-0">
                             <NewsCard item={item} headingLevel="h3" />
                         </li>
                     ))}
                 </ul>
 
-                <Link href="/news" className="text-sm font-semibold text-[#151515] underline underline-offset-4">
-                    See all news
-                </Link>
+                <div className="xl:text-center">
+                    <Link href="/news" className="text-sm font-semibold text-[#151515] underline underline-offset-4">
+                        See all news
+                    </Link>
+                </div>
             </div>
         </section>
     )
