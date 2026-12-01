@@ -1,9 +1,10 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { PostList } from "@/components/blog/post-list"
+import { BlogPostCard } from "@/components/blog/post-card"
 import { createClient } from "@/lib/supabase/server"
 import { toBlogListPost, type BlogListPost, type BlogPostSource } from "@/lib/blog-listing"
+import { cn } from "@/lib/utils"
 
 export async function LatestPosts() {
     // Published posts only. A draft can take the lead spot here after it is published.
@@ -26,7 +27,7 @@ export async function LatestPosts() {
     return (
         <section className="bg-[#FAF9F7] py-16">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="mb-8 max-w-[760px]">
+                <div className="mb-8 max-w-[760px] xl:mx-auto xl:max-w-3xl xl:text-center">
                     <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A8780]">
                         The blog
                     </p>
@@ -43,12 +44,25 @@ export async function LatestPosts() {
                         No posts are published yet.
                     </p>
                 ) : (
-                    <div className="mb-8 max-w-[760px]">
-                        <PostList posts={posts} />
-                    </div>
+                    <ul className="mb-8 grid list-none grid-cols-1 gap-4 xl:grid-cols-2 xl:gap-6">
+                        {posts.map((post, index) => {
+                            const lastAlone = posts.length % 2 === 1 && index === posts.length - 1
+                            return (
+                                <li
+                                    key={post.id}
+                                    className={cn(
+                                        'min-w-0',
+                                        lastAlone && 'xl:col-span-2 xl:mx-auto xl:w-[calc(50%-0.75rem)]'
+                                    )}
+                                >
+                                    <BlogPostCard post={post} />
+                                </li>
+                            )
+                        })}
+                    </ul>
                 )}
 
-                <Link href="/blog" className="block w-full max-w-[760px] sm:w-auto">
+                <Link href="/blog" className="block w-full max-w-[760px] sm:w-auto xl:mx-auto">
                     <Button size="lg" className="w-full justify-between sm:min-w-[220px]">
                         See all posts
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />

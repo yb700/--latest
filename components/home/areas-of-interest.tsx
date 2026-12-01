@@ -39,7 +39,7 @@ export function AreasOfInterest() {
     return (
         <section className="bg-[#FAF9F7] py-16" aria-labelledby="topics-heading">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="mb-8 max-w-[720px]">
+                <div className="mb-8 max-w-[720px] xl:mx-auto xl:max-w-3xl xl:text-center">
                     <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A8780]">
                         Topics
                     </p>
