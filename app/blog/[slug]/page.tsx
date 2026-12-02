@@ -6,7 +6,6 @@ import { MarkdownRenderer } from '@/components/markdown-renderer'
 import { DealGlanceBox } from '@/components/blog/deal-glance'
 import { GlossaryText } from '@/components/blog/glossary-text'
 import { InterviewNoteBox } from '@/components/blog/interview-note'
-import { RecommendedReading } from '@/components/blog/recommended-reading'
 import { RelatedPosts, type RelatedPost } from '@/components/blog/related-posts'
 import { SourceList } from '@/components/blog/source-list'
 import { BLOG_CATEGORY_PRESENTATION, sectionSlugForTitle } from '@/lib/blog-categories'
@@ -190,7 +189,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
 
             {interview ? <InterviewNoteBox note={interview} /> : null}
-            <RecommendedReading category={categorySlug} />
             <SourceList sources={split.sources} />
             <RelatedPosts posts={relatedPosts} />
 
