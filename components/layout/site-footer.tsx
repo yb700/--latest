@@ -7,7 +7,6 @@ const explore = [
     { name: "Blog", href: "/blog" },
     { name: "Legal News", href: "/news" },
     { name: "Glossary", href: "/glossary" },
-    { name: "Recommended reading", href: "/resources" },
 ]
 
 const topicOrder: BlogCategorySlug[] = [
