@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { hasAffiliateTag } from '@/lib/resources'
 
 export const metadata: Metadata = {
     title: 'Privacy Notice | ClearCut Law',
@@ -60,6 +61,11 @@ export default function PrivacyPage() {
                         <p className="mt-3">
                             Some of these providers are based in, or may access data from, the United States. Where personal data is transferred outside the UK, it is protected by safeguards recognised under UK law, such as the UK-US data bridge or the UK International Data Transfer Agreement.
                         </p>
+                        {hasAffiliateTag() ? (
+                            <p className="mt-3">
+                                Recommended reading. If you buy through an Amazon link that includes an affiliate tag, Amazon may pay ClearCut Law a small commission at no extra cost to you. Amazon does not give me your name or payment details.
+                            </p>
+                        ) : null}
                     </section>
 
                     <section>
