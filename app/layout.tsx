@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'ClearCut Law | Commentary on UK deals, finance, competition and sport',
     description,
-    images: [SITE_SHARE_IMAGE.url],
+    images: [SITE_SHARE_IMAGE],
   },
   robots: {
     index: true,

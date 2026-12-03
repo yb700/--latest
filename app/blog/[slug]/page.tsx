@@ -122,7 +122,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
             card: 'summary_large_image',
             title: post.title,
             description: SITE_SHARE_DESCRIPTION,
-            images: [SITE_SHARE_IMAGE.url],
+            images: [SITE_SHARE_IMAGE],
         },
     }
 }
