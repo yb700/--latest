@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     twitter: {
         title: 'Legal News | ClearCut Law',
         description,
-        images: [SITE_SHARE_IMAGE.url],
+        images: [SITE_SHARE_IMAGE],
     },
 }
 
