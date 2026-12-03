@@ -50,6 +50,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/brand/clearcut-law-icon-black-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/brand/clearcut-law-icon-black-48.png', sizes: '48x48', type: 'image/png' },
       { url: '/brand/favicon-black-32.png', sizes: '32x32', type: 'image/png' },
     ],
     apple: [{ url: '/brand/apple-touch-icon-black-180.png', sizes: '180x180', type: 'image/png' }],
