@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { CANONICAL_PRODUCTION_ORIGIN } from '@/lib/site-url'
 
 export async function GET() {
   const supabase = createClient()
@@ -10,7 +11,7 @@ export async function GET() {
     .order('created_at', { ascending: false })
     .limit(20)
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ClearCut Law.com'
+  const baseUrl = CANONICAL_PRODUCTION_ORIGIN
 
   const rss = `<?xml version="1.0" encoding="UTF-8" ?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
