@@ -44,8 +44,14 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  alternates: {
+    canonical: './',
+  },
   icons: {
-    icon: [{ url: '/brand/favicon-black-32.png', sizes: '32x32', type: 'image/png' }],
+    icon: [
+      { url: '/brand/clearcut-law-icon-black-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/brand/favicon-black-32.png', sizes: '32x32', type: 'image/png' },
+    ],
     apple: [{ url: '/brand/apple-touch-icon-black-180.png', sizes: '180x180', type: 'image/png' }],
   },
 }
