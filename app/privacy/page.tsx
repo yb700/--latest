@@ -4,6 +4,10 @@ import Link from 'next/link'
 export const metadata: Metadata = {
     title: 'Privacy Notice | ClearCut Law',
     description: 'How ClearCut Law uses personal data from the contact form and the site.',
+    robots: {
+        index: false,
+        follow: false,
+    },
 }
 
 export default function PrivacyPage() {
