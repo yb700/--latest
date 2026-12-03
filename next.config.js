@@ -25,6 +25,11 @@ const nextConfig = {
                 destination: '/news',
                 permanent: true,
             },
+            {
+                source: '/legal-news',
+                destination: '/news',
+                permanent: false,
+            },
         ]
     },
     async headers() {

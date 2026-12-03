@@ -1,4 +1,6 @@
 import { HeroSection } from "@/components/home/hero-section"
+import { FeaturedPair } from "@/components/home/featured-pair"
+import { DealOfTheWeekBand } from "@/components/home/deal-of-the-week"
 import { AreasOfInterest } from "@/components/home/areas-of-interest"
 import { LegalNews } from "@/components/home/legal-news"
 import { LatestPosts } from "@/components/home/latest-posts"
@@ -31,9 +33,11 @@ export default function HomePage({
 
   return (
     <>
-      <HeroSection preview={preview} />
-      <LegalNews preview={preview} />
+      <HeroSection />
+      <FeaturedPair preview={preview} />
+      <DealOfTheWeekBand preview={preview} />
       <AreasOfInterest />
+      <LegalNews preview={preview} />
       <LatestPosts />
     </>
   )

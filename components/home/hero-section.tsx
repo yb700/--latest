@@ -1,47 +1,25 @@
-import Link from "next/link"
-import { ArrowRight } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { DealOfTheWeekCard, loadDealOfTheWeek } from "@/components/home/deal-of-the-week"
-import { YounasIntro } from "@/components/home/younas-intro"
-import { cn } from "@/lib/utils"
+import Link from 'next/link'
+import { Button } from '@/components/ui/button'
 
-export async function HeroSection({ preview = false }: { preview?: boolean }) {
-    const deal = await loadDealOfTheWeek(preview)
-
+export function HeroSection() {
     return (
-        <section className="bg-[#F3F1ED] py-12 sm:py-16" aria-labelledby="intro-heading">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div
-                    className={cn(
-                        'max-w-3xl',
-                        !deal && 'xl:mx-auto xl:text-center',
-                        deal && 'lg:grid lg:max-w-none lg:grid-cols-2 lg:items-center lg:gap-12'
-                    )}
+        <section className="bg-[#F3F1ED] px-4 pb-8 pt-10 sm:px-6 sm:pb-10 sm:pt-12" aria-labelledby="intro-heading">
+            <div className="mx-auto max-w-[820px] text-center">
+                <h1
+                    id="intro-heading"
+                    className="text-[2.4rem] font-semibold leading-[1.1] tracking-[-0.5px] text-[#151515] sm:text-5xl"
                 >
-                    <div>
-                    <h1 id="intro-heading" className="text-3xl font-semibold leading-tight tracking-[-0.5px] text-[#151515] sm:text-4xl">
-                        UK deals, finance, competition and sport, explained in plain English.
-                    </h1>
-                    <p className="mt-4 text-lg leading-relaxed text-[#5E5E5E]">
-                        From takeovers and bank deals to competition rulings and club ownership, ClearCut Law explains what happened, why it matters and the law behind it. New stories every week.
-                    </p>
-                    <div className={cn('mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap', !deal && 'xl:justify-center')}>
-                        <Link href="/news" className="w-full sm:w-auto">
-                            <Button size="lg" className="w-full justify-between sm:min-w-[260px]">
-                                Read the latest news
-                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                            </Button>
-                        </Link>
-                        <Link href="/blog" className="w-full sm:w-auto">
-                            <Button size="lg" variant="outline" className="w-full justify-between sm:min-w-[260px]">
-                                Read the blog
-                                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                            </Button>
-                        </Link>
-                    </div>
-                    <YounasIntro />
-                    </div>
-                    {deal ? <DealOfTheWeekCard deal={deal} /> : null}
+                    UK deals, finance, competition and sport, explained in plain English.
+                </h1>
+                <p className="mx-auto mt-5 max-w-[620px] text-lg leading-relaxed text-[#5E5E5E]">
+                    From takeovers and bank deals to competition rulings and club ownership, ClearCut Law explains what happened, why it matters and the law behind it. New stories every week.
+                </p>
+                <div className="mt-7">
+                    <Link href="/legal-news">
+                        <Button size="lg" className="px-7">
+                            Read the latest news
+                        </Button>
+                    </Link>
                 </div>
             </div>
         </section>
