@@ -24,27 +24,32 @@ export async function loadDealOfTheWeek(preview: boolean): Promise<DealWeekCard 
     return null
 }
 
+export async function DealOfTheWeekBand({ preview = false }: { preview?: boolean }) {
+    const deal = await loadDealOfTheWeek(preview)
+    if (!deal) return null
+    return <DealOfTheWeekCard deal={deal} />
+}
+
 export function DealOfTheWeekCard({ deal }: { deal: DealWeekCard }) {
+    const keyLaw = deal.rows.find((row) => row.label === 'Key law')
+
     return (
-        <aside className="hidden rounded-2xl border border-[#E7E4DF] bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.05)] lg:block">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A8780]">Deal of the week</p>
-            <h2 className="mt-3 text-xl font-semibold leading-snug tracking-[-0.5px] text-[#151515]">{deal.title}</h2>
-            {deal.rows.length > 0 && (
-                <dl className="mt-4 border-y border-[#E7E4DF]">
-                    {deal.rows.map((row) => (
-                        <div key={row.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 border-b border-[#E7E4DF] py-2 text-sm last:border-b-0">
-                            <dt className="text-[#8A8780]">{row.label}</dt>
-                            <dd className="text-[#151515]">{row.value}</dd>
-                        </div>
-                    ))}
-                </dl>
-            )}
-            {deal.summary ? <p className="mt-4 text-sm leading-5 text-[#5E5E5E]">{deal.summary}</p> : null}
-            <Link href={deal.href} className="mt-4 inline-block text-sm font-medium text-[#151515] underline underline-offset-4">
-                Read post
-            </Link>
-            {deal.sample ? <p className="mt-3 text-xs text-[#8A8780]">Sample preview. Not a live post.</p> : null}
-        </aside>
+        <section className="bg-[#FAF9F7] px-4 pb-2 pt-6 sm:px-6" aria-label="Deal of the week">
+            <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-8 rounded-xl bg-[#151515] p-7 text-[#FAF9F7] min-[701px]:grid-cols-2 sm:p-12">
+                <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C9CCD3]">Deal of the week</p>
+                    <h2 className="mt-3 text-2xl font-semibold leading-snug tracking-[-0.5px] sm:text-3xl">{deal.title}</h2>
+                    {keyLaw ? <p className="mt-3 text-sm text-[#C9CCD3]">Key law: {keyLaw.value}</p> : null}
+                </div>
+                <div>
+                    {deal.summary ? <p className="mb-5 leading-relaxed text-[#E6E7EB]">{deal.summary}</p> : null}
+                    <Link href={deal.href} className="text-sm font-medium text-white underline underline-offset-4">
+                        Read post
+                    </Link>
+                    {deal.sample ? <p className="mt-3 text-xs text-[#C9CCD3]">Sample preview. Not a live post.</p> : null}
+                </div>
+            </div>
+        </section>
     )
 }
 
