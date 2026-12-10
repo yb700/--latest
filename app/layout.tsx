@@ -20,6 +20,9 @@ const description = SITE_SHARE_DESCRIPTION
 
 export const metadata: Metadata = {
   metadataBase: new URL(CANONICAL_PRODUCTION_ORIGIN),
+  verification: {
+    google: 'IrmBQ8OQcaYQ1BtC-Pq4aLGP7sYZnvEY8vCTPR9F1_k',
+  },
   title: 'ClearCut Law | Commentary on UK deals, finance, competition and sport',
   description,
   keywords: ['UK deals', 'legal commentary', 'mergers and acquisitions', 'banking and finance', 'competition and regulation', 'sports deals'],
